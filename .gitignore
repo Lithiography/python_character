@@ -1,4 +1,4 @@
-character_baud/
-pybaud.wasm
+character/
+pycharacter.wasm
 __pycache__/
 venv/
