@@ -1,0 +1,41 @@
+package lithibattle:character;
+
+interface battle {
+
+    // First-class handle types
+    resource character {
+        // example methods you might want:
+        get-hp: func() -> s32;
+        set-hp: func(amount: s32);         
+        get-mp: func() -> s32;
+        set-mp: func(amount: s32);
+        get-atk: func() -> s32;
+        set-atk: func(amount: s32);
+        get-def: func() -> s32;
+        set-def: func(amount: s32);
+        get-moves: func() -> list<character-move>;
+        get-name: func() -> string;
+        set-name: func(value: string);
+    }
+
+    new-character: func() -> character;
+
+    enum damage-result {
+        default,
+        hit,
+        defend,
+        miss
+    }
+
+    resource character-move {
+        get-name: func() -> string;
+        set-name: func(value: string);
+        get-mana-cost: func() -> s32;
+        use-move: func(user: borrow<character>, target: borrow<character>) -> damage-result;
+    }
+}
+
+/// World exports the interface
+world character-bindings {
+    export battle;
+}
